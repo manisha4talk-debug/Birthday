@@ -1,1 +1,443 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday for Sri ♡</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#b58b65;
+  font-family:Georgia,serif;
+  color:#542f29;
+  text-align:center;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+button {
+  border:1px solid #9d6d58;
+  background:#f5dfc1;
+  color:#623e32;
+  padding:12px 20px;
+  border-radius:25px;
+  font-size:15px;
+  margin:7px;
+  cursor:pointer;
+}
+
+.screen {
+  display:none;
+  min-height:100vh;
+  padding:24px 12px;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+}
+
+.screen.active { display:flex; }
+
+.paper {
+  background:#f2dfc3;
+  border:9px solid #dfc19b;
+  padding:12px;
+  width:min(94vw,480px);
+  box-shadow:0 8px 25px #49301c66;
+}
+
+.art {
+  width:100%;
+  display:block;
+  height:auto;
+}
+
+h1 { font-size:36px; }
+h2 { font-size:25px; }
+
+.small { font-size:14px; }
+
+.spread {
+  display:flex;
+  gap:8px;
+  width:100%;
+  max-width:700px;
+  align-items:stretch;
+  justify-content:center;
+}
+
+.page {
+  background:#f5e8d3;
+  width:50%;
+  padding:9px;
+  box-shadow:0 5px 15px #49301c55;
+  min-width:0;
+}
+
+.page img {
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+.letter {
+  background:#fff3dd;
+  padding:20px 12px;
+  border:1px solid #d3b38e;
+  line-height:1.8;
+  margin-top:8px;
+  font-size:15px;
+}
+
+#cakeWrap {
+  position:relative;
+  width:100%;
+}
+
+#cake {
+  width:100%;
+  display:block;
+}
+
+#flames {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.flame {
+  position:absolute;
+  width:6%;
+  height:7%;
+  background:radial-gradient(ellipse at 50% 70%,#fff8bd 0 18%,#ffd34d 35%,#ff8b23 65%,transparent 75%);
+  border-radius:50% 50% 45% 45%;
+  filter:drop-shadow(0 0 5px #ffbd35);
+  animation:flicker .18s infinite alternate;
+  transform-origin:bottom center;
+}
+
+.flame:nth-child(1){left:14%;top:49%}
+.flame:nth-child(2){left:30%;top:53%}
+.flame:nth-child(3){left:47%;top:41%}
+.flame:nth-child(4){left:65%;top:45%}
+.flame:nth-child(5){left:82%;top:49%}
+
+@keyframes flicker {
+  from { transform:rotate(-5deg) scaleY(.94); }
+  to { transform:rotate(5deg) scaleY(1.08); }
+}
+
+.blown .flame {
+  animation:out .5s forwards;
+}
+
+@keyframes out {
+  to { opacity:0; transform:translate(30px,-25px) scale(.1); }
+}
+
+.meter {
+  width:85%;
+  max-width:300px;
+  height:10px;
+  background:#d3b99a;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px auto;
+}
+
+#level {
+  height:100%;
+  width:0%;
+  background:#d66d45;
+  transition:width .08s;
+}
+
+#message {
+  display:none;
+  background:#fff0d6;
+  padding:18px;
+  border-radius:15px;
+  margin:12px auto;
+  max-width:350px;
+  animation:pop .5s;
+}
+
+@keyframes pop {
+  from { transform:scale(.5); opacity:0; }
+  to { transform:scale(1); opacity:1; }
+}
+
+#confetti {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:10;
+}
+
+@media(max-width:380px) {
+  .letter {font-size:12px;padding:10px}
+  h1 {font-size:29px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- COVER -->
+<section class="screen active" id="coverScreen">
+  <div class="paper">
+    <img class="art" src="cover.png"
+         alt="Birthday cover"
+         onerror="this.style.display='none'">
+    <h2>For my Sri ♡</h2>
+    <button onclick="openCard()">Open your card →</button>
+  </div>
+</section>
+
+<!-- INSIDE SPREAD -->
+<section class="screen" id="insideScreen">
+  <h2>A little something for you ♡</h2>
+
+  <div class="spread">
+    <div class="page">
+      <img src="envelope.png" alt="Envelope"
+           onerror="this.style.display='none'">
+      <button onclick="toggleLetter()">Open letter</button>
+      <div class="letter" id="letter" hidden>
+        <h2>My Sri niggi ♡</h2>
+        <p>
+          You deserve a thousand of flowers
+          and so much happiness.
+        </p>
+        <p>
+          Thank you for being you.
+          I hope your day is full of lovely
+          little moments and memories.
+        </p>
+        <p>With lots of love ♡</p>
+        <button onclick="toggleLetter()">Tuck it back</button>
+      </div>
+    </div>
+
+    <div class="page">
+      <div id="cakeWrap">
+        <img id="cake" src="cake.png" alt="Birthday cake"
+             onerror="this.style.display='none'">
+        <div id="flames">
+          <div class="flame"></div>
+          <div class="flame"></div>
+          <div class="flame"></div>
+          <div class="flame"></div>
+          <div class="flame"></div>
+        </div>
+      </div>
+      <p class="small">Make a wish! Blow the candles ♡</p>
+      <button onclick="startMic()">🎤 Turn on microphone</button>
+      <div class="meter"><div id="level"></div></div>
+      <p id="micStatus" class="small">Microphone not started</p>
+      <button id="holdBtn">Hold to blow</button>
+    </div>
+  </div>
+
+  <div id="message">
+    <h1>Make a wish! ✨</h1>
+    <p>Happy 14th Birthday, Sri! ♡</p>
+    <p>u deserve a thousand of flowers</p>
+    <button onclick="relight()">Relight the candles 🕯️</button>
+  </div>
+
+  <button onclick="showCover()">← Back to cover</button>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function showScreen(id) {
+  document.querySelectorAll('.screen')
+    .forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+}
+
+function openCard() {
+  showScreen('insideScreen');
+}
+
+function showCover() {
+  showScreen('coverScreen');
+}
+
+function toggleLetter() {
+  $('letter').hidden = !$('letter').hidden;
+}
+
+let audioContext, analyser, micStream, micTimer;
+let blowingSince = 0;
+let candlesOut = false;
+let holdBlowing = false;
+
+async function startMic() {
+  if (!navigator.mediaDevices?.getUserMedia) {
+    $('micStatus').textContent =
+      'Microphone needs an HTTPS website. Use the hold button for now.';
+    return;
+  }
+
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation:false,
+        noiseSuppression:false,
+        autoGainControl:false
+      }
+    });
+
+    audioContext = new (window.AudioContext ||
+                        window.webkitAudioContext)();
+
+    const source = audioContext.createMediaStreamSource(micStream);
+    analyser = audioContext.createAnalyser();
+    analyser.fftSize = 1024;
+    source.connect(analyser);
+
+    $('micStatus').textContent = 'Microphone active! Blow gently ♡';
+
+    detectBlowing();
+
+  } catch(error) {
+    $('micStatus').textContent =
+      'Microphone permission blocked. Use hold to blow.';
+  }
+}
+
+function detectBlowing() {
+  const data = new Uint8Array(analyser.fftSize);
+
+  function check() {
+    if (candlesOut) return;
+
+    analyser.getByteTimeDomainData(data);
+
+    let sum = 0;
+    for (let i = 0; i < data.length; i++) {
+      const v = (data[i] - 128) / 128;
+      sum += v * v;
+    }
+
+    const rms = Math.sqrt(sum / data.length);
+    const strength = Math.min(100, rms * 400);
+
+    $('level').style.width = strength + '%';
+
+    // Sustained microphone sound triggers the candle effect.
+    if (rms > 0.12) {
+      if (!blowingSince) blowingSince = Date.now();
+
+      document.querySelectorAll('.flame').forEach(f => {
+        f.style.transform = 'rotate(35deg)';
+      });
+
+      if (Date.now() - blowingSince > 500) {
+        extinguish();
+        return;
+      }
+    } else {
+      blowingSince = 0;
+      document.querySelectorAll('.flame').forEach(f => {
+        f.style.transform = '';
+      });
+    }
+
+    micTimer = requestAnimationFrame(check);
+  }
+
+  check();
+}
+
+function extinguish() {
+  if (candlesOut) return;
+  candlesOut = true;
+
+  cancelAnimationFrame(micTimer);
+  $('cakeWrap').classList.add('blown');
+
+  $('micStatus').textContent = 'You did it! ♡';
+  $('message').style.display = 'block';
+
+  launchConfetti();
+}
+
+$('holdBtn').addEventListener('pointerdown', e => {
+  e.preventDefault();
+  holdBlowing = true;
+  if (!candlesOut) {
+    document.querySelectorAll('.flame').forEach(f => {
+      f.style.transform = 'rotate(35deg)';
+    });
+  }
+});
+
+function stopHold() {
+  if (holdBlowing && !candlesOut) {
+    extinguish();
+  }
+  holdBlowing = false;
+}
+
+$('holdBtn').addEventListener('pointerup', stopHold);
+$('holdBtn').addEventListener('pointerleave', stopHold);
+$('holdBtn').addEventListener('pointercancel', stopHold);
+
+function relight() {
+  candlesOut = false;
+  blowingSince = 0;
+  $('cakeWrap').classList.remove('blown');
+  $('message').style.display = 'none';
+  document.querySelectorAll('.flame').forEach(f => {
+    f.style.opacity = '1';
+    f.style.transform = '';
+  });
+  $('micStatus').textContent = 'Candles relit! Blow again ♡';
+
+  if (analyser) {
+    cancelAnimationFrame(micTimer);
+    detectBlowing();
+  }
+}
+
+function launchConfetti() {
+  const canvas = $('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+
+  const pieces = Array.from({length:100}, () => ({
+    x:Math.random()*canvas.width,
+    y:-Math.random()*canvas.height,
+    speed:2+Math.random()*4,
+    size:4+Math.random()*6,
+    angle:Math.random()*6,
+    color:['#f4a7a0','#f7d77b','#e58b62','#fff0d6'][Math.floor(Math.random()*4)]
+  }));
+
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p => {
+      p.y += p.speed;
+      p.x += Math.sin(p.angle += .04)*1.5;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x,p.y,p.size,p.size*1.5);
+    });
+    if (++frame < 240) requestAnimationFrame(draw);
+  }
+  draw();
+}
+</script>
+</body>
+</html>
+
